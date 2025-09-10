@@ -1,0 +1,457 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background-color: #f5f5f5;
+  margin: 0;
+  padding: 40px 0;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.header {
+  background: #ff4136;
+  padding: 20px 20px 10px 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  position: relative;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.header h2 {
+  color: #ffffff;
+  margin: 0;
+  font-size: 20px;
+  padding-left: 36px;
+  display: flex;
+  align-items: center;
+}
+
+.header span {
+  font-size: 14px;
+  color: #ffffff;
+  padding-left: 36px;
+  display: inline-block;
+  margin-top: 4px;
+}
+
+.back-arrow {
+  position: absolute;
+  left: 20px;
+  top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.flex {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.form-section, .summary-section {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.form-section {
+  flex: 2;
+  min-width: 300px;
+}
+
+.summary-section {
+  flex: 1;
+  min-width: 280px;
+  max-width: 320px;
+  background: white;
+  padding: 24px;
+  border-radius: 14px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.06);
+}
+
+.summary-section h3 {
+  font-size: 15px;
+  margin-bottom: 20px;
+  font-weight: 600;
+  color: #111;
+}
+
+.summary-section .item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+.summary-section .item.total {
+  font-size: 18px;
+  font-weight: bold;
+  color: #e53935;
+}
+
+.summary-section hr {
+  margin: 20px 0;
+  border-top: 1px solid #ddd;
+}
+
+h3 {
+  font-size: 16px;
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+input[type="text"], input[type="email"], input[type="tel"], input[type="number"] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.payment-methods input {
+  margin-right: 10px;
+}
+
+.pay-button {
+  background-color: #ff4136;
+  color: white;
+  font-size: 15px;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 18px;
+  transition: background-color 0.3s ease;
+}
+
+.pay-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Tarjeta individual del resumen del pedido */
+.summary-box {
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.summary-box .item-titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  font-size: 16px;
+  color: #111;
+}
+
+.summary-box .item-info {
+  font-size: 14px;
+  color: #444;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.summary-box .item-info i {
+  font-size: 15px;
+  color: #666;
+}
+
+.summary-box .item-info a {
+  color: #2563eb;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.summary-box .item-info a:hover {
+  text-decoration: underline;
+}
+
+/* Mensaje inferior de seguridad */
+.mensaje-stripe {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #333;
+  background-color: #eef5ff;
+  border: 1px solid #cfe0f8;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 16px;
+}
+
+.mensaje-stripe i {
+  color: #3b82f6;
+  font-size: 16px;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+.total {
+  font-weight: bold;
+  color: #ff4136;
+}
+
+#resumenProductos {
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+#resumenProductos::-webkit-scrollbar {
+  width: 6px;
+}
+
+#resumenProductos::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 10px;
+}
+
+#resumenProductos::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.descuento-wrapper {
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fafafa;
+}
+
+.toggle-descuento {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.icon-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bi-chevron-down {
+  transition: transform 0.3s ease;
+}
+
+.descuento-box {
+  padding: 10px;
+  border-top: 1px solid #ddd;
+  background-color: #fff;
+}
+
+.descuento-box input[type="text"] {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.descuento-box button {
+  width: 100%;
+  background-color: #ff4136;
+  border: none;
+  padding: 10px;
+  font-weight: bold;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.mensaje-descuento {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #444;
+}
+
+.codigo-aplicado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #e6f7e6;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-top: 10px;
+  border: 1px solid #cce5cc;
+  font-size: 14px;
+}
+
+.codigo-aplicado span {
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+.codigo-aplicado .icono-eliminar {
+  color: #d32f2f;
+  font-size: 16px;
+  cursor: pointer;
+  margin-left: 8px;
+}
+
+/* Mensaje inferior de seguridad */
+.mensaje-stripe {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #333;
+  background-color: #eef5ff;
+  border: 1px solid #cfe0f8;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 16px;
+}
+
+.mensaje-stripe i {
+  color: #3b82f6;
+  font-size: 16px;
+}
+
+/* --- Mejoras Responsivas --- */
+
+@media (max-width: 768px) {
+    /* En pantallas de tablet y más pequeñas, reduce el espaciado general */
+    body {
+        padding: 20px 0;
+    }
+
+    /* Permite que las columnas se apilen verticalmente en lugar de estar lado a lado */
+    .flex {
+        flex-direction: column;
+    }
+
+    /* Asegura que la sección de resumen (la de la derecha) 
+       ya no tenga un ancho máximo fijo para que pueda ocupar todo el espacio */
+    .summary-section {
+        max-width: 100%;
+    }
+
+    /* Opcional: Reduce un poco el padding en el contenedor principal en móviles */
+    .container {
+        padding: 0 15px;
+    }
+
+    /* Ajusta el padding del header para pantallas más pequeñas */
+    .header {
+        padding: 15px;
+        padding-left: 50px; /* Mantiene espacio para la flecha */
+    }
+    
+    .header h2 {
+        padding-left: 0; /* Ya no necesita padding extra */
+        font-size: 18px;
+    }
+
+    .header span {
+        padding-left: 0;
+        font-size: 13px;
+    }
+}
+
+
+/* --- Estilos para la Validación de Términos y Condiciones --- */
+
+.terminos-container {
+  display: flex;
+  align-items: flex-start; /* Alinear con la parte superior del texto */
+  margin-top: 20px;
+  padding: 15px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  border: 1px solid #eee;
+}
+
+.terminos-container input[type="checkbox"] {
+  margin-top: 4px; /* Ajuste para alinear con la primera línea de texto */
+  margin-right: 10px;
+  flex-shrink: 0; /* Evita que el checkbox se encoja */
+}
+
+.terminos-container label {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.5;
+}
+
+.terminos-container label a {
+  color: #ff4136; /* Color rojo de tu marca */
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.terminos-container label a:hover {
+  text-decoration: none;
+}
+
+/*diseño de toast*/
+.toast-container {
+  position: fixed;
+  top: 30px;
+  right: 30px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast {
+  background: linear-gradient(to right, #E1306C, #C13584, #F77737);
+  color: white;
+  padding: 12px 16px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  font-size: 13px;
+  animation: fadeInOut 4s ease forwards;
+  max-width: 300px;
+  word-break: break-word;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translateY(-10px); }
+  10%, 90% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
