@@ -13,7 +13,8 @@
   left: 0;
   width: 100%;
   z-index: 1000;
-  border-bottom: 2px solid #f0f0f0;
+  border-bottom: 1px solid #f0f0f0;
+  box-sizing: border-box; /* Asegura que el padding no afecte el ancho total */
 }
 
 /* --- Lado Izquierdo: Logo y Navegación --- */
@@ -24,7 +25,6 @@
   margin-left: 200px; 
 }
 
-/* === CORRECCIÓN: Tamaño del logo y propiedades restauradas al original === */
 .menu img {
   height: 80px;
   width: auto;
@@ -93,7 +93,7 @@
 
 .menu-desplegable {
   position: fixed;
-  top: 72px;
+  top: 71px;
   left: 0;
   width: 100%;
   background: white;
@@ -139,23 +139,27 @@
 }
 
 /* ========================================= */
-/* ESTILOS RESPONSIVOS (AGRUPADOS) */
+/* ESTILOS RESPONSIVOS */
 /* ========================================= */
 
 /* --- VISTA TABLET (hasta 1024px) --- */
 @media (max-width: 1024px) {
+  .menu {
+    /* Quitamos los márgenes fijos y usamos padding */
+    padding: 10px 30px; 
+  }
   .menu-left, .menu-right {
-    margin: 0 30px;
+    margin: 0;
   }
 }
 
 /* --- VISTA MÓVIL (hasta 768px) --- */
 @media (max-width: 768px) {
-  .menu-desktop { display: none; }
-  .sesion { display: none; }
-  
-  .menu-left, .menu-right {
-    margin: 0;
+  .menu {
+    padding: 10px 20px; /* Un padding un poco más pequeño para móviles */
+  }
+  .menu-desktop, .sesion { 
+    display: none; 
   }
   .menu-hamburguesa {
     display: flex;
@@ -168,9 +172,9 @@
     font-size: 24px;
   }
   .menu-right {
-    gap: 10px;
+    gap: 15px;
   }
-  #notificacionCarrito {
+   #notificacionCarrito {
     font-size: 12px;
   }
 }
