@@ -230,4 +230,31 @@
   0% { opacity: 0; transform: translateY(-10px); }
   10%, 90% { opacity: 1; transform: translateY(0); }
   100% { opacity: 0; transform: translateY(-10px); }
+
+}
+
+
+/* ========================================= */
+/* ESTILOS RESPONSIVOS PARA EL CARRITO */
+/* ========================================= */
+
+@media (max-width: 600px) {
+  .modal-carrito {
+    width: 90%;
+    max-height: 85vh; 
+  }
+  .car {
+    padding: 15px;
+    font-size: 1.2em;
+  }
+  .carrito-scroll {
+    /* Ajustamos el padding inferior para que el contenido no quede tan arriba */
+    padding-bottom: 180px; 
+    /* Ajustamos el cálculo de la altura para la nueva altura máxima del modal */
+    height: calc(85vh - 51px - 155px);
+  }
+  .resumen-carrito {
+    padding: 15px 20px;
+    font-size: 1em;
+  }
 }
